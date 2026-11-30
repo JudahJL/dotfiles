@@ -261,8 +261,10 @@
    (js-ts-mode . eglot-ensure)
    (typescript-ts-mode . eglot-ensure)
    (tsx-ts-mode . eglot-ensure)
-   (bash-ts-mode . eglot-ensure))
-
+   (bash-ts-mode . eglot-ensure)
+   (c3-ts-mode . eglot-ensure))
+  :config
+  (add-to-list 'eglot-server-programs '(c3-ts-mode "c3_ls" "--stdio"))
   :custom
   (eglot-autoshutdown t))
 
@@ -354,7 +356,7 @@
 
 (use-package c3-ts-mode
   :vc (:url "https://github.com/c3lang/c3-ts-mode"
-	    :rev :newest)
+        :rev :newest)
   :mode "\\.c3[it]?\\'")
 
 (use-package gn-mode)
@@ -363,11 +365,11 @@
 
 (use-package textui
   :vc (:url "https://github.com/yibie/textui"
-	    :rev :newest))
+        :rev :newest))
 
 (use-package md-mode
   :vc (:url "https://github.com/yibie/md-mode"
-	    :rev :newest)
+        :rev :newest)
   :mode ("\\.md\\'" . md-mode))
 
 (keymap-global-set "C-x c" 'compile)
