@@ -359,15 +359,6 @@
         :rev :newest)
   :mode ("\\.md\\'" . md-mode))
 
-(use-package password-store
-  :unless (eq system-type 'windows-nt))
-
-(use-package password-store-otp
-  :unless (eq system-type 'windows-nt))
-
-(use-package pass
-  :unless (eq system-type 'windows-nt))
-
 (keymap-global-set "C-x c" 'compile)
 (keymap-global-set "C-," 'duplicate-dwim)
 

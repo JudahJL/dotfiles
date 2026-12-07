@@ -75,7 +75,8 @@ source = "community"
 wallpaper_scheme = "m3-content"
 
     [theme.templates]
-    enable_builtin_templates = false
+    builtin_ids = [ "luciole", "mango" ]
+    enable_builtin_templates = true
     enable_community_templates = false
 
 [wallpaper]

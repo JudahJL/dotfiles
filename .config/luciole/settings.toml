@@ -1,0 +1,27 @@
+schema_version = 1
+
+[browser]
+always_show_full_path = true
+always_show_status_bar = true
+center_tabs = true
+chooser_hidden_last = true
+chooser_show_hidden = true
+chooser_show_preview = true
+chooser_sort_by = "modified"
+chooser_sort_descending = true
+color_scheme = "dark"
+filename_truncation = "end"
+grid_icon_size = 64
+group_by = "type"
+hidden_last = true
+show_hidden = true
+show_permanent_deletion = true
+show_preview = true
+show_sidebar = true
+show_size_caption = true
+sidebar_tree = true
+single_click_location_edit = true
+sort_by = "modified"
+sort_descending = true
+terminal_command = "kitty"
+view_mode = "grid"

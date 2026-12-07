@@ -18,6 +18,7 @@
     { "mirror": ".config/noctalia/plugins.toml" },
     { "mirror": ".config/mpv/script-opts/thumbfast.conf" },
     { "mirror": ".config/mpv/script-opts/uosc.conf" },
+    { "mirror": ".config/luciole/settings.toml" },
     {
 	"repo": "extern/thumbfast/thumbfast.lua",
 	"home": ".config/mpv/scripts/thumbfast.lua"
