@@ -1,10 +1,12 @@
-#!/usr/bin/env -S c3c compile-run
+#!/usr/bin/env -S c3c compile ./logger.c3 -D LOG_PATH
 module setup_symlinks;
 import libc;
-import std::encoding::json; // supports jsonc
+import std::encoding::json;
 import std::io::path;
 import std::io::file;
 import std::time::datetime;
+
+import logger;
 
 
 struct Mapping (Printable) {
@@ -34,7 +36,7 @@ fn bool create_symlink(
   bool backed_up = false;
 
   if (!file::exists(src)) {
-    io::fprintfn(io::stderr(), "Source does not exist: %s", src);
+    log::error("Source does not exist: %s", src);
     success = false;
     return success;
   }
@@ -51,9 +53,9 @@ fn bool create_symlink(
   defer {
     if (backed_up && !success) {
       if(libc::rename(tbackup_path, tdest) == 0) {
-	io::printfn("Restored %s → %s", tbackup_path, tdest);
+	log::info("Restored %s → %s", tbackup_path, tdest);
       } else {
-	io::fprintfn(io::stderr(), "Failed to restore %s → %s: %s", tbackup_path, tdest, libc::strerror(libc::errno()));
+	log::error("Failed to restore %s → %s: %s", tbackup_path, tdest, libc::strerror(libc::errno()));
       }
     }
   }
@@ -62,7 +64,7 @@ fn bool create_symlink(
     ZString absolute_src = realpath(tsrc, null);
     defer libc::free(absolute_src);
     if(absolute_src == null) {
-      io::fprintfn(io::stderr(), "Failed to resolve source of %s: %s", tsrc, libc::strerror(libc::errno()));
+      log::error("Failed to resolve source of %s: %s", tsrc, libc::strerror(libc::errno()));
       success = false;
       return success;
     }
@@ -73,64 +75,64 @@ fn bool create_symlink(
     if (absolute_dest != null) {
       if (absolute_dest == absolute_src) {
 	if(path::is_link(dest)) {
-          io::printfn("Already linked: %s → %s", dest, src);
+          log::info("Already linked: %s → %s", dest, src);
           success = true;
 	  return success;
 	}
-	io::fprintfn(io::stderr(), "Source and destination resolve to the same path: %s", dest);
+	log::error("Source and destination resolve to the same path: %s", dest);
 	success = false;
 	return success;
       }
     } else if (!path::is_link(dest)) {
-      io::fprintfn(io::stderr(), "Failed to resolve destination %s: %d",tdest, resolve_error);
+      log::error("Failed to resolve destination %s: %d",tdest, resolve_error);
       success = false;
       return success;
     }
 
     if(!overwrite) {
-      io::printfn("Skipping existing file: %s", dest);
+      log::info("Skipping existing file: %s", dest);
       success = true;
       return success;
     }
 
     if (path::is_dir(dest) && !path::is_link(dest)) {
-      io::fprintfn(io::stderr(), "Refusing to overwrite directory: %s", dest);
+      log::error("Refusing to overwrite directory: %s", dest);
       success = false;
       return success;
     }
 
     if (backup) {
       if(libc::rename(tdest, tbackup_path) == 0) {
-	io::printfn("Backed up %s → %s", tdest, tbackup_path);
+	log::info("Backed up %s → %s", tdest, tbackup_path);
 	backed_up = true;
       } else {
-	io::fprintfn(io::stderr(), "Failed to backup %s → %s: %s", tdest, tbackup_path, libc::strerror(libc::errno()));
+	log::error("Failed to backup %s → %s: %s", tdest, tbackup_path, libc::strerror(libc::errno()));
 	success = false;
 	return success;
       }
     } else {
       if(catch err = path::delete(dest)) {
-	io::fprintfn(io::stderr(), "Failed to remove %s: %s", dest, err);
+	log::error("Failed to remove %s: %s", dest, err);
 	success = false;
 	return success;
       }
-      io::printfn("Removed existing: %s", dest);
+      log::info("Removed existing: %s", dest);
     }
   }
 
   // ignore existant dir status
   if(catch err = path::mkdir(dest.parent(), true)) {
-    io::fprintfn(io::stderr(), "Failed to mkdir '%s': %s", dest, err);
+    log::error("Failed to mkdir '%s': %s", dest, err);
     success = false;
     return success;
   }
 
   if(symlink(tsrc, tdest) == 0) {
-    io::printfn("%s → %s", tdest, tsrc);
+    log::info("%s → %s", tdest, tsrc);
     success = true;
     return success;
   } else {
-    io::fprintfn(io::stderr(), "Failed to symlink %s → %s: %s", tdest, tsrc, libc::strerror(libc::errno()));
+    log::error("Failed to symlink %s → %s: %s", tdest, tsrc, libc::strerror(libc::errno()));
     success = false;
     return success;
   }
@@ -141,14 +143,14 @@ const String MAPPINGS_FILE = "mappings.json";
 fn Mapping[]? get_mappings(Allocator allocator, Path* dir) {
   Path? mapping_file = dir.append(allocator, MAPPINGS_FILE);
   if(catch err = mapping_file) {
-    io::fprintfn(io::stderr(), "Failed to fetch mappings.json: %s", err);
+    log::error("Failed to fetch mappings.json: %s", err);
     return err~;
   }
   defer mapping_file.free(allocator);
 
   File? m = file::open(mapping_file, "r");
   if(catch err = m) {
-    io::fprintfn(io::stderr(), "Failed to open mappings.json: %s", err);
+    log::error("Failed to open mappings.json: %s", err);
     return err~;
   }
   defer m.close();
@@ -160,7 +162,7 @@ fn Mapping[]? get_mappings(Allocator allocator, Path* dir) {
 
   for(sz? n = m.read(&buff);; n = m.read(&buff)) {
     if(catch err = n) {
-      io::fprintfn(io::stderr(), "Failed to read mappings.json: %s", err);
+      log::error("Failed to read mappings.json: %s", err);
       return err~;
     }
     mapping_str.append(buff[:n]);
@@ -171,7 +173,6 @@ fn Mapping[]? get_mappings(Allocator allocator, Path* dir) {
   return json::unmarshal(allocator, mapping_str.str_view(), Mapping[])!;
 }
 
-// ####################################################################################################
 
 // TODO: maybe add synlink resolution here
 fn bool is_within(Path* root, Path* candidate) @inline {
@@ -181,24 +182,31 @@ fn bool is_within(Path* root, Path* candidate) @inline {
   return root.ends_with("/") || (*candidate)[root.len] == '/';
 }
 
+// ####################################################################################################
+
 fn int main() {
+  log::set_logger(&& (CancerLogger){
+    .out = io::stdout(),
+    .err = io::stderr(),
+  });
+
   Path? home = path::home_directory(mem);
   if(catch err = home) {
-    io::fprintfn(io::stderr(), "Failed to fetch home directory: %s", err);
+    log::critical("Failed to fetch home directory: %s", err);
     return 1;
   }
   defer home.free(mem);
 
   Path? repo = path::cwd(mem);
   if(catch err = repo) {
-    io::fprintfn(io::stderr(), "Failed to fetch curr directory: %s", err);
+    log::critical("Failed to fetch curr directory: %s", err);
     return 1;
   }
   defer repo.free(mem);
 
   Mapping[]? mappings = get_mappings(mem, &repo);
   if(catch err = mappings) {
-    io::fprintfn(io::stderr(), "Failed to unmarshal mappings.json: %s", err);
+    log::critical("Failed to unmarshal mappings.json: %s", err);
     return 1;
   }
   defer {
@@ -226,41 +234,41 @@ fn int main() {
     if(mapping.mirror.len) {
       Path? a_src = repo.append(mem, mapping.mirror);
       if(catch err = a_src) {
-	io::fprintfn(io::stderr(), "Failed to build a_src from mirror '%s': %s", mapping.mirror, err);
+	log::critical("Failed to build a_src from mirror '%s': %s", mapping.mirror, err);
 	return 1;
       }
       src  = a_src;
 
       Path? a_dest = home.append(mem, mapping.mirror);
       if(catch err = a_dest) {
-	io::fprintfn(io::stderr(), "Failed to build a_dest from mirror '%s': %s", mapping.mirror, err);
+	log::critical("Failed to build a_dest from mirror '%s': %s", mapping.mirror, err);
 	return 1;
       }
       dest = a_dest;
     } else {
       Path? a_src = repo.append(mem, mapping.repo);
       if(catch err = a_src) {
-	io::fprintfn(io::stderr(), "Failed to build a_src '%s': %s", mapping.repo, err);
+	log::critical("Failed to build a_src '%s': %s", mapping.repo, err);
 	return 1;
       }
       src  = a_src;
 
       Path? a_dest = home.append(mem, mapping.home);
       if(catch err = a_dest) {
-	io::fprintfn(io::stderr(), "Failed to build a_dest '%s': %s", mapping.home, err);
+	log::critical("Failed to build a_dest '%s': %s", mapping.home, err);
 	return 1;
       }
       dest = a_dest;
     }
 
     if(!is_within(&repo, &src)) {
-      io::fprintfn(io::stderr(), "'%s' has escaped '%s' using '..', unsafe to continue", src, repo);
+      log::error("'%s' has escaped '%s' using '..', unsafe to continue", src, repo);
       ok = false;
       continue;
     }
 
     if(!is_within(&home, &dest)) {
-      io::fprintfn(io::stderr(), "'%s' has escaped '%s' using '..', unsafe to continue", dest, home);
+      log::error("'%s' has escaped '%s' using '..', unsafe to continue", dest, home);
       ok = false;
       continue;
     }

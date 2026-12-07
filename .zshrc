@@ -19,7 +19,9 @@ if test -n "$KITTY_INSTALLATION_DIR"; then
     unfunction kitty-integration
 fi
 
-source $HOME/.aliasrc
+if [[ -e $HOME/.aliasrc ]]; then
+    source $HOME/.aliasrc
+fi
 
 autoload -Uz vcs_info
 zstyle ':vcs_info:git:*' formats "\uE0A0 %F{blue}%b%f %m%u%c %a"
@@ -34,11 +36,13 @@ precmd() {
 }
 PROMPT='%F{green}%#%f '
 
-if [[ -n "$TTY" ]]; then
-  export GPG_TTY=$(tty)
+if [[ -e $HOME/.optionalrc ]]; then
+  source $HOME/.optionalrc
 fi
 
 export LANG=en_US.UTF-8 \
+       GNUPGHOME="$HOME/.gnupg" \
+       GPG_TTY=$(tty) \
        PATH="$PATH:$HOME/.local/bin/"
 
 # https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/refs/heads/master/plugins/sudo/sudo.plugin.zsh on Wed Jun  3 15:20:22 UTC 2026

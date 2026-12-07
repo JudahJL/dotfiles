@@ -35,28 +35,15 @@
 
 (tool-bar-mode -1)
 (menu-bar-mode -1)
-(setq-default display-line-numbers-type 'relative)
+(setq display-line-numbers-type 'relative)
 (global-display-line-numbers-mode)
 (size-indication-mode 1)
 (column-number-mode 1)
-(setq-default make-backup-files nil
+(setq make-backup-files nil
               indent-tabs-mode nil
               compilation-scroll-output t
               tab-width 4)
 (setq dired-listing-switches "-alh")
-
-(use-package pinentry
-  :unless (eq system-type 'windows-nt)
-  :functions pinentry-start
-  :config
-  (pinentry-start))
-
-(use-package guru-mode
-  :defines (guru-warn-only)
-  :functions (guru-global-mode)
-  :config
-  (setq guru-warn-only t)
-  (guru-global-mode 1))
 
 (use-package gruber-darker-theme
   :config
@@ -174,7 +161,7 @@
   (setq register-preview-delay 0.5)
 
   ;; Use Consult to select xref locations with preview
-  (setq-default xref-show-xrefs-function #'consult-xref
+  (setq xref-show-xrefs-function #'consult-xref
         xref-show-definitions-function #'consult-xref)
 
   ;; Configure other variables and modes in the :config section,
@@ -199,7 +186,7 @@
 
   ;; Optionally configure the narrowing key.
   ;; Both < and C-+ work reasonably well.
-  (setq-default consult-narrow-key "<") ;; "C-+"
+  (setq consult-narrow-key "C-+") ;; "C-+"
 
   ;; Optionally make narrowing help available in the minibuffer.
   ;; You may want to use `embark-prefix-help-command' or which-key instead.
@@ -347,7 +334,7 @@
     :hook (compilation-filter . ansi-color-compilation-filter))
 
 
-(setq-default treesit-language-source-alist
+(setq treesit-language-source-alist
       '((c3 "https://github.com/c3lang/tree-sitter-c3")))
 
 (unless (eq system-type 'windows-nt)
@@ -372,6 +359,15 @@
         :rev :newest)
   :mode ("\\.md\\'" . md-mode))
 
+(use-package password-store
+  :unless (eq system-type 'windows-nt))
+
+(use-package password-store-otp
+  :unless (eq system-type 'windows-nt))
+
+(use-package pass
+  :unless (eq system-type 'windows-nt))
+
 (keymap-global-set "C-x c" 'compile)
 (keymap-global-set "C-," 'duplicate-dwim)
 
@@ -382,7 +378,7 @@
   (whitespace-mode 1)
   (add-to-list 'write-file-functions 'delete-trailing-whitespace))
 
-(setq-default whitespace-style '(face tabs spaces trailing space-before-tab newline empty space-after-tab space-mark tab-mark))
+(setq whitespace-style '(face tabs spaces trailing space-before-tab newline empty space-after-tab space-mark tab-mark))
 
 (add-hook 'prog-mode-hook 'rc/set-up-whitespace-handling)
 
