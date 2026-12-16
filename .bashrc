@@ -20,7 +20,6 @@ if [[ -e $HOME/.optionalrc ]]; then
     source $HOME/.optionalrc
 fi
 
-export LANG=en_US.UTF-8 \
-       GNUPGHOME="$HOME/.gnupg" \
-       GPG_TTY=$(tty) \
-       PATH="$PATH:$HOME/.local/bin/"
+source $HOME/.envrc
+
+gpg-connect-agent updatestartuptty /bye &> /dev/null

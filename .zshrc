@@ -40,10 +40,9 @@ if [[ -e $HOME/.optionalrc ]]; then
   source $HOME/.optionalrc
 fi
 
-export LANG=en_US.UTF-8 \
-       GNUPGHOME="$HOME/.gnupg" \
-       GPG_TTY=$(tty) \
-       PATH="$PATH:$HOME/.local/bin/"
+source $HOME/.envrc
+
+gpg-connect-agent updatestartuptty /bye &> /dev/null
 
 # https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/refs/heads/master/plugins/sudo/sudo.plugin.zsh on Wed Jun  3 15:20:22 UTC 2026
 # ------------------------------------------------------------------------------

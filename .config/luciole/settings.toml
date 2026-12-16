@@ -19,7 +19,6 @@ show_permanent_deletion = true
 show_preview = true
 show_sidebar = true
 show_size_caption = true
-sidebar_tree = true
 single_click_location_edit = true
 sort_by = "modified"
 sort_descending = true

@@ -35,14 +35,15 @@
 
 (tool-bar-mode -1)
 (menu-bar-mode -1)
-(setq display-line-numbers-type 'relative)
+(setq-default display-line-numbers-type 'relative)
 (global-display-line-numbers-mode)
 (size-indication-mode 1)
 (column-number-mode 1)
-(setq make-backup-files nil
+(setq-default make-backup-files nil
               indent-tabs-mode nil
               compilation-scroll-output t
-              tab-width 4)
+              tab-width 2
+	      js-indent-level 2)
 (setq dired-listing-switches "-alh")
 
 (use-package gruber-darker-theme

@@ -11,6 +11,7 @@
     { "mirror": ".bashrc" },
     { "mirror": ".zshrc" },
     { "mirror": ".aliasrc" },
+    { "mirror": ".envrc" },
     { "mirror": ".config/mango/config.conf" },
     { "mirror": ".config/mango/auto-start.conf" },
     { "mirror": ".config/mango/bind.conf" },
