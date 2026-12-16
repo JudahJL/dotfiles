@@ -1,0 +1,84 @@
+# Key Bindings
+# key name refer to `xev` or `wev` command output,
+# mod keys name: super,ctrl,alt,shift,none
+
+[bind.default]
+"super+Return" = "spawn,kitty"
+"super+e" = "spawn,luciole"
+
+"super+1" = "comboview,1"
+"super+2" = "comboview,2"
+"super+3" = "comboview,3"
+"super+4" = "comboview,4"
+"super+5" = "comboview,5"
+"super+6" = "comboview,6"
+"super+7" = "comboview,7"
+"super+8" = "comboview,8"
+"super+9" = "comboview,9"
+
+"super+i" = "incnmaster,+1"
+"super+p" = "incnmaster,-1"
+"super+q" = "killclient"
+"super+shift+r" = "reload_config"
+
+# Layouts
+"super+n" = "switch_layout"
+"super+a" = "togglegaps"
+
+"super+shift+alt+f" = "toggleglobal"
+"super+shift+f" = "togglefullscreen"
+"super+f" = "togglefloating"
+
+
+# smartmovewin
+# bind=CTRL+shift,k,smartmovewin,up
+# bind=CTRL+shift,j,smartmovewin,down
+# bind=CTRL+shift,h,smartmovewin,left
+# bind=CTRL+shift,l,smartmovewin,right
+# switch window focus
+"super+j" = "focusstack,next"
+"super+k" = "focusstack,prev"
+"super+h" = "focusdir,left"
+"super+l" = "focusdir,right"
+
+# swap window
+"super+shift+k" = "exchange_client,up"
+"super+shift+j" = "exchange_client,down"
+"super+shift+h" = "exchange_client,left"
+"super+shift+l" = "exchange_client,right"
+"super+0" = "toggleoverview"
+
+# Noctalia core binds
+"super+space" = "spawn,noctalia msg panel-toggle launcher"
+"super+comma" = "spawn,noctalia msg settings-toggle"
+"super+s" = "spawn,noctalia msg panel-toggle control-center"
+"super+TAB" = "spawn,noctalia msg window-switcher"
+
+# Media Keys
+"NONE+XF86AudioRaiseVolume" = "spawn,noctalia msg volume-up"
+"NONE+XF86AudioLowerVolume" = "spawn,noctalia msg volume-down"
+"NONE+XF86AudioMute" = "spawn,noctalia msg volume-mute"
+"NONE+XF86MonBrightnessUp" = "spawn,noctalia msg brightness-up"
+"NONE+XF86MonBrightnessDown" = "spawn,noctalia msg brightness-down"
+"NONE+XF86AudioNext" = "spawn,noctalia msg media next"
+"NONE+XF86AudioPrev" = "spawn,noctalia msg media previous"
+"NONE+XF86AudioPlay" = "spawn,noctalia msg media toggle"
+"NONE+XF86AudioStop" = "spawn,noctalia msg media stop"
+
+
+[mousebind.default]
+# Mouse Button Bindings
+"super+btn_left" = "moveresize,curmove"
+"super+btn_right" = "moveresize,curresize"
+
+
+[gesturebind.default]
+# Gesturebind
+"none+left+3" = "focusdir,left"
+"none+right+3" = "focusdir,right"
+"none+up+3" = "focusdir,up"
+"none+down+3" = "focusdir,down"
+"none+left+4" = "viewtoleft_have_client"
+"none+right+4" = "viewtoright_have_client"
+"none+up+4" = "toggleoverview"
+"none+down+4" = "toggleoverview"

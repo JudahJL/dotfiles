@@ -1,0 +1,2 @@
+[global]
+exec_once= [ "pipewire", "/usr/libexec/xdg-desktop-portal-wlr", "noctalia", "emacs --daemon" ]
