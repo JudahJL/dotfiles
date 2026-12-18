@@ -23,3 +23,5 @@ fi
 source $HOME/.envrc
 
 gpg-connect-agent updatestartuptty /bye &> /dev/null
+
+source /usr/share/fzf/key-bindings.bash

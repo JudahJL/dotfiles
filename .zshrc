@@ -44,6 +44,8 @@ source $HOME/.envrc
 
 gpg-connect-agent updatestartuptty /bye &> /dev/null
 
+source /usr/share/fzf/key-bindings.zsh
+
 # https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/refs/heads/master/plugins/sudo/sudo.plugin.zsh on Wed Jun  3 15:20:22 UTC 2026
 # ------------------------------------------------------------------------------
 # Description

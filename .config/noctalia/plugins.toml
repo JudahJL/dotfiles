@@ -4,7 +4,13 @@ enabled = ["noctalia/wallhaven"]
 auto_update = "official" # "all" | "official" | "none"; background git updates on startup and every 6 hours
 
 [[plugins.source]]
-name     = "Wallhaven"
+name     = "official"
 kind     = "git"
 location = "https://github.com/noctalia-dev/official-plugins"
 enabled  = true
+
+[[plugins.source]]
+name     = "community"
+kind     = "git"
+location = "https://github.com/noctalia-dev/community-plugins"
+enabled  = false

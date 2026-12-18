@@ -48,6 +48,10 @@
 "super+shift+l" = "exchange_client,right"
 "super+0" = "toggleoverview"
 
+# only untill i succeed to find/make a alternative
+"super+o" = "spawn_shell,gopass ls --flat | grep -v 'otp' | noctalia dmenu -p 'pass' | xargs --no-run-if-empty gopass -c"
+"super+shift+o" = "spawn_shell,gopass ls --flat | grep 'otp' | noctalia dmenu -p 'otp' | xargs --no-run-if-empty gopass otp -c"
+
 # Noctalia core binds
 "super+space" = "spawn,noctalia msg panel-toggle launcher"
 "super+comma" = "spawn,noctalia msg settings-toggle"
